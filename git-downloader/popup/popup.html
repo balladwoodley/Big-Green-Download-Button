@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Green Download Button</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="logo-wrap">
+        <div class="logo-icon">⬇</div>
+        <div class="logo-ring"></div>
+      </div>
+      <div class="header-text">
+        <h1>Big Green<br>Download Button</h1>
+        <p class="tagline">// no terminal required</p>
+      </div>
+    </header>
+
+    <section id="current-page">
+      <div id="page-loading" class="state-msg">
+        <div class="spinner"></div>
+        <span>Detecting your situation…</span>
+      </div>
+      <div id="page-unsupported" class="state-msg hidden">
+        <span class="state-icon">😕</span>
+        <span>Not a supported repo page.</span>
+        <small>Visit a repo on GitHub, GitLab, or Bitbucket.</small>
+      </div>
+      <div id="page-info" class="hidden">
+        <div class="page-header">
+          <span id="platform-badge"></span>
+          <span id="repo-label"></span>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-row" id="branch-row">
+            <span class="meta-icon">🌿</span>
+            <span id="branch-name" class="meta-val"></span>
+          </div>
+          <div class="meta-row hidden" id="subdir-row">
+            <span class="meta-icon">📁</span>
+            <span id="subdir-name" class="meta-val"></span>
+          </div>
+          <div class="meta-row hidden" id="file-row">
+            <span class="meta-icon">📄</span>
+            <span id="file-name" class="meta-val"></span>
+          </div>
+        </div>
+        <div id="download-actions"></div>
+        <div id="subfolder-status" class="subfolder-status hidden"></div>
+      </div>
+    </section>
+
+    <section class="token-section">
+      <details id="token-details">
+        <summary>🔑 GitHub Token <span class="optional">(optional)</span></summary>
+        <div class="token-body">
+          <p>Paste a token to unlock private repos and skip API rate limits on folder downloads.</p>
+          <div class="token-row">
+            <input type="password" id="token-input" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+            <button id="token-save">Save</button>
+          </div>
+          <div id="token-status" class="token-status"></div>
+          <a href="https://github.com/settings/tokens/new?scopes=repo&description=BigGreenDownloadButton" target="_blank" class="token-link">Generate a token on GitHub →</a>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      <span>GitHub · GitLab · Bitbucket</span>
+      <span class="footer-dot">·</span>
+      <span>no git. no drama.</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
